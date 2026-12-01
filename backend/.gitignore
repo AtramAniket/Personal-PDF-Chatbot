@@ -1,0 +1,14 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Cache folders
+__pycache__/
+
+# Environment files
+.env
+.env.example
+
+# DB
+data/
+
