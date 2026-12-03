@@ -1,36 +1,25 @@
-from app.services.rag import (
-    retrieve_context,
-    format_context,
-    generate_answer
+from app.services.rag import format_context, generate_answer, retrieve_context
+
+
+QUESTION = (
+    "Compared to 2025, was 2026 profitable? What was 2025 profit compared "
+    "to 2026 and which area generated more revenue compared to last year?"
 )
 
-from pypdf import PdfReader
-import pymupdf
 
-question = "Compared to 2025, was 2026 profitable? What was 2025 profit compared to 2026 and which area generated more revenue compared to last year?"
+def main() -> None:
+    """Run a manual retrieval and generation smoke test."""
+    results = retrieve_context(QUESTION)
 
-results = retrieve_context(question)
+    for document, score in results:
+        print(f"\nPage: {document.metadata['page'] + 1}")
+        print(f"Distance: {score:.3f}")
+        print(document.page_content)
+        print("=" * 80)
 
-for document, score in results:
-    print("\nPAGE:", document.metadata["page"] + 1)
-    print("DISTANCE:", score)
-    print(document.page_content)
-    print("=" * 80)
-
-context = format_context(results)
-
-answer = generate_answer(question, context)
-
-print(answer)
+    answer = generate_answer(QUESTION, format_context(results))
+    print(answer)
 
 
-
-# pdf = pymupdf.open(
-#     "app/data/documents/UBS-Group-Third-quarter-2026-report-full.pdf"
-# )
-
-# page = pdf[3]
-
-# text = page.get_text("text")
-
-# print(text)
+if __name__ == "__main__":
+    main()
